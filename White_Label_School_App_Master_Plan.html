@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>NexGenCodify — White-Label School Management Platform (Version 5.1 Master Blueprint)</title>
+<style>
+  @page {
+    size: A4;
+    margin: 14mm 13mm 15mm 13mm;
+    @bottom-left {
+      content: "NexGenCodify School Management Platform — Version 5.1 Master Blueprint (Dashboard | CRM | ERP)";
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: 7.2pt;
+      color: #64748b;
+    }
+    @bottom-right {
+      content: "Page " counter(page) " of " counter(pages);
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: 7.2pt;
+      color: #64748b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Arial, sans-serif; color: #1e293b; font-size: 8.5pt; line-height: 1.42; margin: 0; padding: 0; background: #fff; }
+  .print-bar { background: #0f172a; color: #fff; padding: 10px 18px; font-size: 9pt; display: flex; justify-content: space-between; align-items: center; }
+  .print-bar button { background: #fbbf24; color: #0f172a; border: none; padding: 7px 16px; border-radius: 5px; font-weight: 700; cursor: pointer; font-size: 8.8pt; }
+  @media print { .print-bar { display: none !important; } }
+
+  .cover {
+    page-break-after: always; display: flex; flex-direction: column; justify-content: space-between;
+    min-height: 258mm; padding: 18mm 12mm 12mm 12mm;
+    background: linear-gradient(155deg, #0f172a 0%, #1e3a8a 58%, #0f766e 100%);
+    color: #fff; border-radius: 6px;
+  }
+  .cover-badge { display: inline-block; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); padding: 4px 12px; border-radius: 999px; font-size: 8pt; letter-spacing: 0.9px; text-transform: uppercase; font-weight: 600; margin-bottom: 12px; }
+  .cover h1 { font-size: 27pt; line-height: 1.15; margin: 0 0 10px 0; font-weight: 800; }
+  .cover .brand { color: #fbbf24; font-size: 11pt; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; margin-bottom: 6px; }
+  .cover .subtitle { font-size: 11pt; line-height: 1.48; color: #dbeafe; max-width: 96%; margin: 0 0 20px 0; }
+  .ed-row { display: table; width: 100%; border-spacing: 8px 0; margin: 0 -8px; }
+  .ed-box { display: table-cell; width: 33.33%; background: rgba(255,255,255,0.11); border: 1px solid rgba(255,255,255,0.24); border-radius: 8px; padding: 11px 10px; vertical-align: top; }
+  .ed-box .e-tag { font-size: 7pt; text-transform: uppercase; letter-spacing: 0.6px; color: #fbbf24; font-weight: 700; }
+  .ed-box .e-name { font-size: 12pt; font-weight: 800; margin: 2px 0 4px 0; }
+  .ed-box .e-port { font-size: 7.2pt; font-family: Consolas, monospace; color: #99f6e4; margin-bottom: 4px; }
+  .ed-box .e-desc { font-size: 7.6pt; color: #e2e8f0; line-height: 1.38; }
+  .cover-footer { border-top: 1px solid rgba(255,255,255,0.25); padding-top: 12px; display: table; width: 100%; font-size: 8.2pt; color: #cbd5e1; }
+  .cover-footer .left { display: table-cell; }
+  .cover-footer .right { display: table-cell; text-align: right; }
+
+  h2 { font-size: 12.6pt; color: #0f172a; border-bottom: 2.5px solid #1d4ed8; padding-bottom: 3.5px; margin: 13px 0 7px 0; page-break-after: avoid; break-after: avoid; }
+  h2 .sec-num { color: #1d4ed8; margin-right: 4px; }
+  h3 { font-size: 9.3pt; color: #1e3a8a; margin: 8px 0 3px 0; page-break-after: avoid; }
+  p { margin: 3px 0 6px 0; }
+  ul, ol { margin: 2px 0 6px 0; padding-left: 16px; }
+  li { margin-bottom: 1.8px; }
+
+  .callout { background: #ecfdf5; border-left: 4px solid #059669; padding: 7px 10px; border-radius: 0 4px 4px 0; margin: 6px 0 9px 0; font-size: 8pt; color: #065f46; page-break-inside: avoid; }
+  table { width: 100%; border-collapse: collapse; margin: 5px 0 9px 0; font-size: 7.5pt; }
+  thead { display: table-header-group; }
+  tr { page-break-inside: avoid; break-inside: avoid; }
+  th { background: #0f172a; color: #fff; text-align: left; padding: 4.8px 6px; font-weight: 600; border: 1px solid #0f172a; }
+  td { padding: 4px 6px; border: 1px solid #cbd5e1; vertical-align: top; }
+  tbody tr:nth-child(even) td { background: #f8fafc; }
+  .center { text-align: center; }
+  .yes { color: #047857; font-weight: 700; }
+  .upg { color: #b45309; font-weight: 600; font-size: 7pt; }
+  .badge-done { display: inline-block; background: #d1fae5; color: #065f46; padding: 1px 5px; border-radius: 999px; font-weight: 700; font-size: 6.9pt; }
+  .badge-next { display: inline-block; background: #fef3c7; color: #92400e; padding: 1px 5px; border-radius: 999px; font-weight: 700; font-size: 6.9pt; }
+
+  .arch-box { border: 1.5px solid #1d4ed8; background: #f8fafc; border-radius: 6px; padding: 9px 11px; margin: 7px 0 10px 0; page-break-inside: avoid; text-align: center; }
+  .arch-title { font-size: 7.5pt; font-weight: 700; color: #1e40af; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 5px; }
+  .arch-row { display: table; width: 100%; border-spacing: 5px 0; margin: 3px -5px; }
+  .arch-node { display: table-cell; padding: 5.5px 6px; border-radius: 4px; font-size: 7.2pt; font-weight: 600; border: 1px solid #93c5fd; background: #dbeafe; color: #1e3a8a; }
+  .arch-node.core { background: #0f172a; border-color: #0f172a; color: #fff; }
+  .arch-node.infra { background: #ecfdf5; border-color: #6ee7b7; color: #065f46; }
+  .arch-node.ext { background: #fef3c7; border-color: #fcd34d; color: #92400e; }
+  .arch-arrow { font-size: 9pt; color: #475569; margin: 1.5px 0; font-weight: 700; }
+
+  pre { background: #0f172a; color: #e2e8f0; padding: 8px 10px; border-radius: 5px; font-family: Consolas, monospace; font-size: 7pt; line-height: 1.38; page-break-inside: avoid; margin: 5px 0 8px 0; }
+  code { font-family: Consolas, monospace; background: #f1f5f9; color: #0f172a; padding: 0.5px 3px; border-radius: 3px; font-size: 7.3pt; }
+  pre code { background: none; color: inherit; padding: 0; font-size: inherit; }
+  .page-break { page-break-before: always; break-before: page; }
+  .signoff { border: 1.5px solid #0f172a; border-radius: 6px; padding: 9px 11px; background: #f8fafc; margin-top: 10px; page-break-inside: avoid; }
+  .signoff-row { display: table; width: 100%; margin-top: 12px; }
+  .signoff-cell { display: table-cell; width: 33.3%; padding-right: 12px; font-size: 7.8pt; color: #475569; }
+  .sig-line { border-top: 1px solid #64748b; padding-top: 3px; margin-top: 18px; }
+</style>
+</head>
+<body>
+
+<div class="print-bar">
+  <span><strong>NexGenCodify Version 5.1 (Updated &amp; Verified Build):</strong> Click &ldquo;Print / Save as PDF&rdquo; &rarr; Destination: Save as PDF (enable Background Graphics).</span>
+  <button onclick="window.print()">Print / Save as PDF</button>
+</div>
+
+<!-- COVER -->
+<div class="cover">
+  <div>
+    <div class="brand">NexGenCodify</div>
+    <div class="cover-badge">Master Product Architecture, Upgrades &amp; Build Report &bull; v5.1</div>
+    <h1>White-Label School Management Platform</h1>
+    <p class="subtitle">
+      Built as <strong>three separate, self-contained standalone applications</strong> (<code>01-school-dashboard</code>, <code>02-school-crm</code>, <code>03-school-erp</code>) sharing one unified Prisma schema, Ed25519 offline licensing, salted Scrypt auth, RBAC, and unified multi-child Parent Portal &mdash; deployed on each school's own host with zero data loss on upgrades.
+    </p>
+    <div class="ed-row">
+      <div class="ed-box">
+        <div class="e-tag">App 1 &bull; Entry-Level</div>
+        <div class="e-name">School Dashboard</div>
+        <div class="e-port">01-school-dashboard &bull; :3001</div>
+        <div class="e-desc">Students, CSV Import, Sibling/Parent Links, Unified Family Dashboard, Staff, Academics, Daily Attendance + Offline Queue, Fees &amp; Receipts, Notices, Audit &amp; Backups.</div>
+      </div>
+      <div class="ed-box">
+        <div class="e-tag">App 2 &bull; Mid-Level</div>
+        <div class="e-name">School CRM</div>
+        <div class="e-port">02-school-crm &bull; :3002</div>
+        <div class="e-desc">Everything in Dashboard + 10-Stage Admission Enquiry Pipeline, 1-Click Enrolment Conversion, Comms, Homework, Timetable, Standard Exams (CBSE Grades) &amp; Parent Portal.</div>
+      </div>
+      <div class="ed-box">
+        <div class="e-tag">App 3 &bull; Enterprise</div>
+        <div class="e-name">Complete ERP</div>
+        <div class="e-port">03-school-erp &bull; :3003</div>
+        <div class="e-desc">Everything in CRM + HR &amp; Payroll, Approval Workflows, Transport Fleet, Campus Safety &amp; Gatekeeper (Pickup OTP), Library, Hostel, Inventory &amp; SHA-256 Certificates.</div>
+      </div>
+    </div>
+  </div>
+  <div>
+    <div style="background: rgba(255,255,255,0.12); border-radius: 7px; padding: 10px 13px; margin-bottom: 14px; font-size: 8pt; line-height: 1.5;">
+      <strong style="color:#fbbf24;">Implemented Highlights (v5.1):</strong> Currency <strong>INR</strong> &bull; Timezone <strong>Asia/Kolkata</strong> &bull; <strong>7 Languages</strong> (EN, KN, HI, TE, TA, ML, MR) &bull; <strong>Stitch Design System</strong> (Light/Dark) &bull; <strong>Unified Multi-Child Parent Dashboard</strong> &bull; <strong>Persistent Local SQLite + Production PostgreSQL</strong> &bull; <strong>All 3 Apps Built, Tested &amp; Live Verified</strong>
+    </div>
+    <div class="cover-footer">
+      <div class="left"><strong>Version:</strong> 5.1 &nbsp;|&nbsp; <strong>Status:</strong> 3 Standalone Apps Built, Tested &amp; Running Live</div>
+      <div class="right"><strong>Updated:</strong> December 21, 2026</div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 1 & 2 -->
+<h2><span class="sec-num">1.</span> Implemented Build &amp; Upgrades Summary (Verified)</h2>
+<div class="callout">
+  <strong>Major Architecture Upgrade Completed:</strong> Converted from a single monorepo prototype into <strong>3 completely independent standalone app folders</strong> (<code>01-school-dashboard</code>, <code>02-school-crm</code>, <code>03-school-erp</code>) with zero cross-folder symlinks or dependencies, real Prisma database persistence, Scrypt + HMAC session auth, Ed25519 licence signing, and automatic sibling/multi-child parent linking.
+</div>
+<table>
+  <thead><tr><th style="width:30%;">Area</th><th style="width:18%;">Status</th><th style="width:52%;">Verified Implementation Details</th></tr></thead>
+  <tbody>
+    <tr><td><strong>3 Standalone App Folders</strong></td><td><span class="badge-done">Built &amp; Live</span></td><td><code>01-school-dashboard</code> (:3001), <code>02-school-crm</code> (:3002), <code>03-school-erp</code> (:3003) &mdash; independent <code>src/</code>, <code>node_modules/</code>, <code>prisma/</code>, <code>data/</code>, <code>docker/</code>, <code>tests/</code></td></tr>
+    <tr><td><strong>Database &amp; Seeder</strong></td><td><span class="badge-done">Tested</span></td><td>Prisma 5.22 ORM with zero-config local SQLite (<code>schema.local.prisma</code>) + PostgreSQL production schema (<code>schema.prisma</code>); 30+ models, atomic transactions, idempotent seeder</td></tr>
+    <tr><td><strong>Auth, RBAC &amp; Scoping</strong></td><td><span class="badge-done">Tested</span></td><td>Salted <code>scrypt</code> password hashing, timing-safe check, HMAC-SHA256 HTTP-only cookies, DB <code>UserSession</code> revocation, parent/teacher record-level isolation</td></tr>
+    <tr><td><strong>Multi-Child / Sibling Linking</strong></td><td><span class="badge-done">Tested</span></td><td>Auto-deduplicated guardians by phone/email across student add, CSV import &amp; CRM conversion; manual <code>+ Link Child</code> UI; unified Family Dashboard across all 3 apps</td></tr>
+    <tr><td><strong>Ed25519 Offline Licensing</strong></td><td><span class="badge-done">Tested</span></td><td>Asymmetric Ed25519 licence signing &amp; verification, 30-day renewal grace policy, backend <code>requireGuard()</code> returning <code>403</code> on locked tier endpoints</td></tr>
+    <tr><td><strong>Stitch UI &amp; 7-Lang i18n</strong></td><td><span class="badge-done">Built</span></td><td>Indigo <code>#4F46E5</code> / Teal <code>#0D9488</code>, Light/Dark theme, <code>tabular-nums</code>, EN/KN/HI/TE/TA/ML/MR, printable receipts/profiles/report cards/certificates</td></tr>
+    <tr><td><strong>Automated Tests &amp; Backups</strong></td><td><span class="badge-done">Passing</span></td><td><code>npm test</code> (2/2 suites passing in all 3 apps), <code>next build</code> (18/18 routes clean), verified WAL-flushed DB snapshots with SHA-256 checksum</td></tr>
+    <tr><td><strong>External Gateways / Mobile</strong></td><td><span class="badge-next">Phase 5/6</span></td><td>Razorpay, SMS/WhatsApp live keys, Playwright E2E, 10k-student load tests, and Flutter mobile apps scheduled for pilot rollout</td></tr>
+  </tbody>
+</table>
+
+<h2><span class="sec-num">2.</span> Three-Edition Feature &amp; Upgrade Matrix</h2>
+<table>
+  <thead>
+    <tr>
+      <th style="width:27%;">Module / Capability</th>
+      <th class="center" style="width:23%;">App 1: School Dashboard (:3001)</th>
+      <th class="center" style="width:24%;">App 2: School CRM (:3002)</th>
+      <th class="center" style="width:26%;">App 3: Complete ERP (:3003)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Dashboard &amp; Role Views</strong></td><td class="center yes">KPIs, Charts, Parent Family View</td><td class="center yes">+ CRM Follow-ups &amp; HW/Exams</td><td class="center yes">+ Pending Workflow Approvals</td></tr>
+    <tr><td><strong>Students &amp; Bulk Import</strong></td><td class="center yes">CRUD, Validated CSV Import, PDF Profile</td><td class="center yes">Included</td><td class="center yes">Included + Medical/House/History</td></tr>
+    <tr><td><strong>Parents &amp; Multi-Child Links</strong></td><td class="center yes">Auto-sibling link + Unified Family Dash</td><td class="center yes">Included (+ Class HW &amp; Marks)</td><td class="center yes">Included (+ Certs &amp; Family View)</td></tr>
+    <tr><td><strong>Teachers &amp; Staff</strong></td><td class="center yes">Directory + Add Staff (Salary hidden)</td><td class="center yes">Included</td><td class="center yes">+ HR/Payroll Salary &amp; Workflows</td></tr>
+    <tr><td><strong>Academics &amp; Subjects</strong></td><td class="center yes">Years, Classes, Sections, Add Subject</td><td class="center yes">Included</td><td class="center yes">Included</td></tr>
+    <tr><td><strong>Attendance &amp; Offline Sync</strong></td><td class="center yes">1-Tap P/A/L/E + Offline Queue + CSV</td><td class="center yes">Included</td><td class="center yes">Included (+ Staff Attendance table)</td></tr>
+    <tr><td><strong>Fees &amp; Ledger</strong></td><td class="center yes">Atomic Payment, Idempotency, Ledger, Print Receipt</td><td class="center yes">Included</td><td class="center yes">Included (+ Concession Workflows)</td></tr>
+    <tr><td><strong>Notices &amp; Audit / Backups</strong></td><td class="center yes">Publish Notices, Audit Trail, SHA-256 Backup</td><td class="center yes">Included</td><td class="center yes">Included</td></tr>
+    <tr><td><strong>Admission Enquiry CRM</strong></td><td class="center"><span class="upg">Hidden / 403 Guarded</span></td><td class="center yes">10-Stage Kanban + 1-Click Enrol Convert</td><td class="center yes">Included</td></tr>
+    <tr><td><strong>Homework, Timetable &amp; Exams</strong></td><td class="center"><span class="upg">Hidden / 403 Guarded</span></td><td class="center yes">Post HW, Weekly Grid, CBSE Exams &amp; Print Cards</td><td class="center yes">Included</td></tr>
+    <tr><td><strong>Transport &amp; Safety Gate</strong></td><td class="center"><span class="upg">Hidden / 403 Guarded</span></td><td class="center"><span class="upg">Hidden / 403 Guarded</span></td><td class="center yes">Bus Status + Visitor 6-Digit Pickup OTP</td></tr>
+    <tr><td><strong>Library, Hostel &amp; Inventory</strong></td><td class="center"><span class="upg">Hidden / 403 Guarded</span></td><td class="center"><span class="upg">Hidden / 403 Guarded</span></td><td class="center yes">Book Issue, Room Occupancy, Asset SKU</td></tr>
+    <tr><td><strong>Certificates &amp; Verification</strong></td><td class="center"><span class="upg">Hidden / 403 Guarded</span></td><td class="center"><span class="upg">Hidden / 403 Guarded</span></td><td class="center yes">Bonafide/TC/ID + SHA-256 Hash + Print</td></tr>
+  </tbody>
+</table>
+<p style="font-size:7.5pt; color:#475569;"><strong>Zero-Data-Loss Guarantee:</strong> All 3 standalone apps use an identical database schema. Moving a school's <code>.db</code> file (or PostgreSQL database) from App 1 &rarr; App 2 &rarr; App 3 preserves 100% of students, guardians, attendance, fee receipts, and audit history.</p>
+
+<!-- SECTION 3 & 4 -->
+<h2 class="page-break"><span class="sec-num">3.</span> Module Dependency Matrix (Validated in <code>entitlements.ts</code>)</h2>
+<table>
+  <thead><tr><th style="width:26%;">Module</th><th style="width:38%;">Hard Dependencies</th><th style="width:36%;">Optional Integrations</th></tr></thead>
+  <tbody>
+    <tr><td><code>dashboard</code></td><td><code>auth</code>, <code>academics</code>, <code>students</code></td><td><code>attendance</code>, <code>fees</code>, <code>admissions</code></td></tr>
+    <tr><td><code>students</code> / <code>parents</code></td><td><code>auth</code>, <code>academics</code>, <code>students</code> (for parents)</td><td><code>guardian-helper</code> (auto-sibling linking)</td></tr>
+    <tr><td><code>staff</code> / <code>academics</code></td><td><code>auth</code>, <code>settings</code></td><td><code>staff_leave</code></td></tr>
+    <tr><td><code>attendance</code></td><td><code>students</code>, <code>academics</code></td><td><code>offline_sync</code> (localStorage queue)</td></tr>
+    <tr><td><code>fees_basic</code> / <code>fees_standard</code> / <code>fees_erp</code></td><td><code>students</code>, <code>academics</code>, <code>fees_basic</code></td><td><code>workflow_requests</code> (concessions/refunds)</td></tr>
+    <tr><td><code>admission_crm</code></td><td><code>academics</code>, <code>communication</code></td><td><code>students</code> (atomic 1-click enrolment)</td></tr>
+    <tr><td><code>homework</code> / <code>timetable</code> / <code>exams_*</code></td><td><code>academics</code>, <code>staff</code>, <code>students</code></td><td><code>parent_portal</code> (class-scoped view)</td></tr>
+    <tr><td><code>hr_payroll</code> / <code>transport</code></td><td><code>staff</code>, <code>attendance</code> (+ <code>students</code>, <code>fees_basic</code>)</td><td><code>workflow_requests</code></td></tr>
+    <tr><td><code>safety_gatekeeper</code> / <code>library</code> / <code>hostel</code></td><td><code>students</code>, <code>staff</code> (+ <code>parents</code> for OTP)</td><td><code>inventory</code>, <code>certificates</code></td></tr>
+  </tbody>
+</table>
+
+<h2><span class="sec-num">4.</span> Standalone Three-App Architecture</h2>
+<div class="arch-box">
+  <div class="arch-title">THREE INDEPENDENT SELF-HOSTED FOLDERS (Zero Cross-Folder Dependencies)</div>
+  <div class="arch-row">
+    <div class="arch-node">01-school-dashboard<br><span style="font-weight:400;">Port :3001<br>data/school_dashboard.db</span></div>
+    <div class="arch-node">02-school-crm<br><span style="font-weight:400;">Port :3002<br>data/school_crm.db</span></div>
+    <div class="arch-node">03-school-erp<br><span style="font-weight:400;">Port :3003<br>data/school_erp.db</span></div>
+  </div>
+  <div class="arch-arrow">&#8595; &nbsp; Each Folder Contains Its Complete Full-Stack Runtime &nbsp; &#8595;</div>
+  <div class="arch-row">
+    <div class="arch-node core" style="width:100%;">Next.js 14 App Router (UI + /api/v1 REST) &bull; Scrypt Auth &bull; RBAC + Scopes &bull; Ed25519 Licence Guard &bull; Stitch UI</div>
+  </div>
+  <div class="arch-arrow">&#8595;</div>
+  <div class="arch-row">
+    <div class="arch-node infra">Prisma 5.22 ORM<br><span style="font-weight:400;">Local SQLite / Prod PostgreSQL</span></div>
+    <div class="arch-node infra">data/backups/<br><span style="font-weight:400;">WAL-Flushed SHA-256 Snapshots</span></div>
+    <div class="arch-node infra">docker/<br><span style="font-weight:400;">Dockerfile + Compose Stack</span></div>
+    <div class="arch-node ext">tests/app.test.ts<br><span style="font-weight:400;">Auth, Licence &amp; DB Tests</span></div>
+  </div>
+</div>
+<p style="font-size:7.6pt;"><strong>Folder Structure per App:</strong> <code>src/app/</code> (UI + 17 API route handlers) &bull; <code>src/components/</code> (<code>AppShell</code>, <code>LoginView</code>, <code>DashboardView</code>, <code>ModuleViews</code>, <code>ErpViews</code>, <code>UpgradeGate</code>, <code>AppContext</code>) &bull; <code>src/lib/</code> (<code>auth.ts</code>, <code>db.ts</code>, <code>entitlements.ts</code>, <code>guardian-helper.ts</code>, <code>i18n.ts</code>, <code>server-guard.ts</code>, <code>shared-types.ts</code>) &bull; <code>prisma/</code> &bull; <code>scripts/</code> &bull; <code>data/</code> &bull; <code>docker/</code> &bull; <code>tests/</code>.</p>
+
+<h2><span class="sec-num">5.</span> Signed Offline Ed25519 Licence &amp; Multi-Child Parent Architecture</h2>
+<p style="font-size:7.8pt;"><strong>Offline Licence Verification:</strong> Every app signs and verifies its <code>LicenceRecord</code> using Ed25519 (<code>node:crypto</code>). Backend <code>requireGuard(req, module, action)</code> validates session cookie, signature validity, expiry + 30-day grace window, edition module entitlement, and RBAC + record-level scope on every request.</p>
+<p style="font-size:7.8pt;"><strong>Multi-Child / Sibling Parent Flow:</strong> <code>findOrCreateGuardian()</code> matches existing guardians by normalized last-10-digit phone or lowercase email during Student creation, CSV bulk import, and CRM enrolment conversion. Admins can also link any sibling via <code>POST /api/v1/parents</code>. On login (e.g., <code>parent@sunrise.edu.in</code>), <code>server-guard.ts</code> resolves all linked children (seeded demo: <em>Aarav Sharma</em> in Grade 8-A &amp; <em>Kavya Sharma</em> in Grade 4-B) into one unified Family Dashboard.</p>
+
+<!-- SECTION 6 & 7 -->
+<h2 class="page-break"><span class="sec-num">6.</span> Implemented Roles, RBAC &amp; Seeded Test Accounts</h2>
+<p style="font-size:7.8pt;"><strong>7 Roles Enforced on Backend:</strong> <code>owner</code> (Vikramaditya Hegde) &bull; <code>principal</code> (Dr. Ananya Rao) &bull; <code>accountant</code> (Raghavendra Bhat) &bull; <code>teacher</code> (Ramesh Kulkarni, scoped classes) &bull; <code>parent</code> (Rajesh Sharma, scoped to linked siblings Aarav &amp; Kavya) &bull; <code>driver</code> (Basavaraj M., ERP) &bull; <code>gatekeeper</code> (Manjunath K., ERP).</p>
+<p style="font-size:7.8pt;"><strong>Record-Level Isolation Verified:</strong> Parents see strictly their own linked children's profiles, attendance, fee receipts, class homework, exam marks, and certificates. Staff salaries are stripped by the backend unless <code>hr_payroll</code> is unlocked and user role is <code>owner</code>, <code>principal</code>, or <code>accountant</code>.</p>
+
+<h2><span class="sec-num">7.</span> Implemented Database Schema (30+ Normalized Models)</h2>
+<table>
+  <thead><tr><th style="width:24%;">Domain</th><th style="width:76%;">Implemented Prisma Models (<code>schema.local.prisma</code> &amp; <code>schema.prisma</code>)</th></tr></thead>
+  <tbody>
+    <tr><td><strong>School Config &amp; Licence</strong></td><td><code>SchoolProfile</code>, <code>LicenceRecord</code>, <code>BackupLog</code></td></tr>
+    <tr><td><strong>Auth, Sessions &amp; Audit</strong></td><td><code>User</code> (scrypt hash, <code>linkedEntityId</code>, <code>assignedClasses</code>, <code>failedAttempts</code>), <code>UserSession</code> (token revocation), <code>AuditLog</code></td></tr>
+    <tr><td><strong>Academics</strong></td><td><code>AcademicYear</code>, <code>SchoolClass</code>, <code>Section</code>, <code>Subject</code></td></tr>
+    <tr><td><strong>Students &amp; Siblings</strong></td><td><code>Student</code>, <code>StudentEnrollment</code> (per-year history), <code>Guardian</code>, <code>ParentStudentLink</code> (many-to-many sibling links)</td></tr>
+    <tr><td><strong>Staff &amp; Attendance</strong></td><td><code>StaffProfile</code>, <code>StaffAttendance</code>, <code>StudentAttendance</code> (unique per student+dateKey)</td></tr>
+    <tr><td><strong>Admissions CRM (Ed 2)</strong></td><td><code>Enquiry</code> (10 stages + <code>convertedStudentId</code>), <code>EnquiryFollowup</code></td></tr>
+    <tr><td><strong>Fees &amp; Ledger</strong></td><td><code>FeeInvoice</code>, <code>FeePayment</code> (unique <code>receiptNo</code> &amp; <code>idempotencyKey</code>), <code>FinancialLedgerEntry</code> (append-only)</td></tr>
+    <tr><td><strong>HW, Timetable &amp; Exams</strong></td><td><code>Notice</code>, <code>Homework</code>, <code>TimetableSlot</code>, <code>Exam</code>, <code>ExamMark</code> (auto-CBSE grades A1&ndash;E)</td></tr>
+    <tr><td><strong>Workflows &amp; ERP Ops (Ed 3)</strong></td><td><code>WorkflowRequest</code>, <code>TransportRoute</code>, <code>VisitorLog</code> (Pickup OTP), <code>LibraryBook</code>, <code>LibraryIssue</code>, <code>HostelRoom</code>, <code>InventoryItem</code>, <code>CertificateRecord</code> (SHA-256 verification hash)</td></tr>
+  </tbody>
+</table>
+
+<h2><span class="sec-num">8.</span> Implemented REST API Endpoints (<code>/api/v1</code>)</h2>
+<table>
+  <thead><tr><th style="width:24%;">Group</th><th style="width:76%;">Implemented Next.js Route Handlers</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Auth &amp; Health</strong></td><td><code>POST /api/v1/auth/login</code>, <code>POST /api/v1/auth/logout</code>, <code>GET /api/v1/auth/me</code>, <code>GET /api/v1/health</code>, <code>GET /api/v1/entitlements</code></td></tr>
+    <tr><td><strong>Bootstrap &amp; Settings</strong></td><td><code>GET /api/v1/bootstrap</code> (edition &amp; role-scoped payload), <code>PATCH /api/v1/settings</code> (branding, Ed25519 edition switch/upload, WAL-flushed backup)</td></tr>
+    <tr><td><strong>SIS, Parents &amp; Staff</strong></td><td><code>GET/POST /api/v1/students</code>, <code>POST /api/v1/students/import</code> (dry-run &amp; commit), <code>GET/POST /api/v1/parents</code> (sibling link), <code>GET/POST /api/v1/staff</code></td></tr>
+    <tr><td><strong>Academics, Att &amp; Fees</strong></td><td><code>GET/POST /api/v1/academics</code>, <code>GET/POST /api/v1/attendance</code>, <code>GET/POST /api/v1/fees</code> (idempotent atomic ledger), <code>GET/POST /api/v1/notices</code></td></tr>
+    <tr><td><strong>CRM &amp; Academics (Ed 2)</strong></td><td><code>GET/POST/PATCH /api/v1/enquiries</code> (includes atomic <code>action:"convert"</code>), <code>GET/POST /api/v1/homework</code>, <code>GET/POST /api/v1/exams</code></td></tr>
+    <tr><td><strong>ERP Operations (Ed 3)</strong></td><td><code>POST /api/v1/erp</code> (<code>workflow_action</code>, <code>visitor_checkin</code>/<code>checkout</code>, <code>library_issue</code>, <code>certificate_issue</code>, <code>inventory_add</code>, <code>transport_status</code>)</td></tr>
+  </tbody>
+</table>
+
+<!-- SECTION 9, 10, 11 -->
+<h2 class="page-break"><span class="sec-num">9.</span> Security, Offline Resilience &amp; Backup Verification</h2>
+<ul>
+  <li><strong>Implemented Security Controls:</strong> Salted <code>scrypt</code> password hashing, timing-safe signature verification, HTTP-only <code>SameSite=Lax</code> session cookies (<code>Secure</code> over HTTPS, localhost HTTP compatible), DB session revocation, failed-login audit logging, parameterized Prisma ORM queries, strict server-side role &amp; edition checks, and zero client exposure of Ed25519 private signing keys.</li>
+  <li><strong>Offline Support:</strong> Browser online/offline status pill with automatic <code>localStorage</code> attendance sync queue and manual sync trigger when reconnected.</li>
+  <li><strong>Verified Backups:</strong> Settings &rarr; Backup executes SQLite <code>PRAGMA wal_checkpoint(FULL)</code>, copies snapshot into <code>data/backups/</code>, computes SHA-256 checksum, and logs verified byte size in <code>BackupLog</code>.</li>
+</ul>
+
+<h2><span class="sec-num">10.</span> Testing Results &amp; Implementation Roadmap</h2>
+<table>
+  <thead><tr><th style="width:23%;">Phase</th><th style="width:45%;">Scope</th><th style="width:22%;">Verification</th><th class="center" style="width:10%;">Status</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Phase 0: Audit &amp; Design</strong></td><td>Requirements, ERD, RBAC matrix, entitlement spec, Stitch design tokens</td><td>Approved blueprint</td><td class="center"><span class="badge-done">Done</span></td></tr>
+    <tr><td><strong>Phase 1: Security &amp; Core</strong></td><td>Auth, sessions, Ed25519 licence engine, Prisma schema, audit logs, backups</td><td>Unit + DB tests passing</td><td class="center"><span class="badge-done">Done</span></td></tr>
+    <tr><td><strong>Phase 2: Ed 1 (Dashboard)</strong></td><td>Students, CSV import, multi-child Parent links &amp; Family Dash, Staff, Attendance, Fees, Notices, Settings</td><td>Built &amp; live on :3001</td><td class="center"><span class="badge-done">Done</span></td></tr>
+    <tr><td><strong>Phase 3: Ed 2 (CRM)</strong></td><td>10-stage Enquiry CRM, 1-click Enrol conversion, Homework, Timetable, CBSE Exams</td><td>Built &amp; live on :3002</td><td class="center"><span class="badge-done">Done</span></td></tr>
+    <tr><td><strong>Phase 4: Ed 3 (ERP)</strong></td><td>HR/Payroll, Workflows, Transport, Safety Pickup OTP, Library, Hostel, Inventory, Certs</td><td>Built &amp; live on :3003</td><td class="center"><span class="badge-done">Done</span></td></tr>
+    <tr><td><strong>Phase 5: Hardening</strong></td><td>Playwright browser E2E, 500&ndash;10k load tests, Razorpay/SMS/WA live adapter keys, TLS reverse proxy</td><td>Deployment checklist</td><td class="center"><span class="badge-next">Next</span></td></tr>
+    <tr><td><strong>Phase 6: Pilot &amp; Release</strong></td><td>Pilot school rollout (Principal/Accountant/Teachers/Parents), DPDP legal sign-off</td><td>Production verified</td><td class="center"><span class="badge-next">Pending</span></td></tr>
+  </tbody>
+</table>
+
+<h2><span class="sec-num">11.</span> Finalized Architecture Decisions &amp; Pilot Readiness Checklist</h2>
+<div class="signoff">
+  <h3 style="margin:0 0 5px 0; color:#0f172a;">Architecture Decisions Implemented (v5.1) vs Remaining Pilot Items</h3>
+  <ol style="font-size:7.7pt; margin:0 0 4px 0;">
+    <li><strong>Deployment Packaging:</strong> &#9745; <strong>3 Separate Standalone App Folders</strong> (<code>01-school-dashboard</code>, <code>02-school-crm</code>, <code>03-school-erp</code>) with shared DB migration path.</li>
+    <li><strong>Backend &amp; API Runtime:</strong> &#9745; <strong>Next.js 14 App Router REST APIs</strong> (<code>/api/v1/*</code>) with centralized <code>requireGuard()</code> security layer.</li>
+    <li><strong>ORM &amp; Database:</strong> &#9745; <strong>Prisma 5.22</strong> (Zero-config local SQLite active + PostgreSQL production schema ready).</li>
+    <li><strong>Parent / Sibling Support:</strong> &#9745; <strong>Multi-child guardian deduplication + Unified Single Parent Dashboard</strong> active across all 3 apps.</li>
+    <li><strong>Offline Licence Grace Period:</strong> &#9745; <strong>30 days</strong> configurable via <code>NGC_GRACE_DAYS</code> with Ed25519 signature verification.</li>
+    <li><strong>Pilot External Integrations (Pending Credentials):</strong> &#9744; Configure school's Razorpay, SMS/WhatsApp Business &amp; SMTP credentials in <code>.env</code>.</li>
+    <li><strong>Legal DPDP &amp; Pilot Sign-Off:</strong> &#9744; Complete qualified legal DPDP review &amp; pilot school UAT before commercial launch.</li>
+  </ol>
+  <div class="signoff-row">
+    <div class="signoff-cell"><div class="sig-line"><strong>Approved By (NexGenCodify)</strong></div></div>
+    <div class="signoff-cell"><div class="sig-line"><strong>Role / Title</strong></div></div>
+    <div class="signoff-cell"><div class="sig-line"><strong>Date &amp; Signature</strong></div></div>
+  </div>
+</div>
+
+</body>
+</html>

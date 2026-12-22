@@ -1,0 +1,23 @@
+# Dependencies & build caches
+**/node_modules/
+**/.next/
+**/out/
+**/dist/
+
+# Environment & local secrets (keep .env.example committed)
+**/.env
+**/.env.local
+**/.runtime-secrets.json
+**/.issuer-ed25519-keys.json
+
+# Local runtime databases & backups
+**/data/*.db
+**/data/*.db-journal
+**/data/*.db-wal
+**/data/*.db-shm
+**/data/backups/
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+*.log

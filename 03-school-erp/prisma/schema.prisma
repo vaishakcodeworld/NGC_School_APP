@@ -1,0 +1,273 @@
+// =============================================================================
+// NexGenCodify School Management Platform — Production PostgreSQL Schema (v5.0)
+// Supports ALL 3 Editions (Dashboard, CRM, Complete ERP) in ONE database.
+// Single-tenant isolated per school server. Zero data loss across upgrades.
+// =============================================================================
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// --- School Config & Signed Offline Licence ---
+model SchoolProfile {
+  id           String   @id @default(uuid())
+  schoolName   String
+  shortName    String
+  board        String   @default("CBSE")
+  academicYear String   @default("2026-27")
+  address      String
+  phone        String
+  email        String
+  currency     String   @default("INR")
+  timezone     String   @default("Asia/Kolkata")
+  defaultLocale String  @default("en")
+  primaryColor String   @default("#2563eb")
+  secondaryColor String @default("#0d9488")
+  logoUrl      String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model LicenceRecord {
+  id             String   @id @default(uuid())
+  deploymentId   String   @unique
+  edition        String   // school_dashboard | school_crm | school_erp
+  editionVersion String   @default("1.0")
+  status         String   @default("active")
+  validFrom      DateTime
+  validUntil     DateTime
+  graceDays      Int      @default(30)
+  maxStudents    Int      @default(1000)
+  maxUsers       Int      @default(120)
+  enabledModules Json
+  addons         Json     @default("[]")
+  rawSignature   String
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+// --- Auth, Roles & Audit ---
+model User {
+  id           String   @id @default(uuid())
+  email        String   @unique
+  phone        String?
+  passwordHash String
+  fullName     String
+  role         String   // owner | principal | accountant | teacher | parent | student | driver | gatekeeper
+  isActive     Boolean  @default(true)
+  twoFactorOn  Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  auditLogs    AuditLog[]
+}
+
+model AuditLog {
+  id        String   @id @default(uuid())
+  actorId   String?
+  actor     User?    @relation(fields: [actorId], references: [id])
+  role      String
+  action    String
+  entity    String
+  entityId  String?
+  details   Json?
+  createdAt DateTime @default(now())
+}
+
+// --- Academics ---
+model AcademicYear {
+  id        String    @id @default(uuid())
+  name      String    @unique // e.g. "2026-27"
+  startDate DateTime
+  endDate   DateTime
+  isCurrent Boolean   @default(false)
+  isClosed  Boolean   @default(false)
+  classes   SchoolClass[]
+  enrollments StudentEnrollment[]
+  createdAt DateTime  @default(now())
+}
+
+model SchoolClass {
+  id             String       @id @default(uuid())
+  name           String       // e.g. "Grade 8"
+  academicYearId String
+  academicYear   AcademicYear @relation(fields: [academicYearId], references: [id])
+  sections       Section[]
+}
+
+model Section {
+  id             String      @id @default(uuid())
+  name           String      // A, B, C
+  classId        String
+  schoolClass    SchoolClass @relation(fields: [classId], references: [id])
+  classTeacherId String?
+  enrollments    StudentEnrollment[]
+}
+
+// --- Students, Parents & Historical Enrollments ---
+model Student {
+  id          String   @id @default(uuid())
+  admissionNo String   @unique
+  fullName    String
+  gender      String
+  dob         DateTime
+  bloodGroup  String?
+  address     String
+  house       String?
+  status      String   @default("active")
+  photoUrl    String?
+  enrollments StudentEnrollment[]
+  guardians   ParentStudentLink[]
+  attendance  StudentAttendance[]
+  invoices    FeeInvoice[]
+  payments    FeePayment[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model StudentEnrollment {
+  id             String       @id @default(uuid())
+  studentId      String
+  student        Student      @relation(fields: [studentId], references: [id])
+  academicYearId String
+  academicYear   AcademicYear @relation(fields: [academicYearId], references: [id])
+  sectionId      String
+  section        Section      @relation(fields: [sectionId], references: [id])
+  rollNo         String?
+  status         String       @default("active") // active | promoted | repeated | transferred | alumni
+  createdAt      DateTime     @default(now())
+
+  @@unique([studentId, academicYearId])
+}
+
+model Guardian {
+  id       String              @id @default(uuid())
+  fullName String
+  phone    String
+  email    String?
+  relation String
+  students ParentStudentLink[]
+}
+
+model ParentStudentLink {
+  id         String   @id @default(uuid())
+  studentId  String
+  student    Student  @relation(fields: [studentId], references: [id])
+  guardianId String
+  guardian   Guardian @relation(fields: [guardianId], references: [id])
+  isPrimary  Boolean  @default(false)
+}
+
+// --- Staff & HR ---
+model StaffProfile {
+  id           String   @id @default(uuid())
+  employeeId   String   @unique
+  fullName     String
+  department   String
+  designation  String
+  phone        String
+  email        String
+  joiningDate  DateTime
+  status       String   @default("active")
+  baseSalary   Decimal? @db.Decimal(12, 2)
+  createdAt    DateTime @default(now())
+}
+
+// --- Edition 2: Admission Enquiry CRM ---
+model Enquiry {
+  id              String   @id @default(uuid())
+  studentName     String
+  parentName      String
+  phone           String
+  email           String?
+  interestedClass String
+  previousSchool  String?
+  leadSource      String
+  counsellor      String
+  stage           String   @default("new_enquiry")
+  followUpDate    DateTime?
+  notes           String?
+  lostReason      String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+// --- Attendance ---
+model StudentAttendance {
+  id        String   @id @default(uuid())
+  studentId String
+  student   Student  @relation(fields: [studentId], references: [id])
+  date      DateTime @db.Date
+  status    String   // present | absent | late | excused
+  note      String?
+  updatedBy String
+  createdAt DateTime @default(now())
+
+  @@unique([studentId, date])
+}
+
+// --- Fees & Append-Only Financial Ledger ---
+model FeeInvoice {
+  id         String       @id @default(uuid())
+  invoiceNo  String       @unique
+  studentId  String
+  student    Student      @relation(fields: [studentId], references: [id])
+  feeHead    String
+  amountDue  Decimal      @db.Decimal(12, 2)
+  dueDate    DateTime
+  status     String       @default("pending") // pending | partial | paid | waived
+  payments   FeePayment[]
+  createdAt  DateTime     @default(now())
+}
+
+model FeePayment {
+  id             String      @id @default(uuid())
+  receiptNo      String      @unique
+  idempotencyKey String      @unique
+  studentId      String
+  student        Student     @relation(fields: [studentId], references: [id])
+  invoiceId      String?
+  invoice        FeeInvoice? @relation(fields: [invoiceId], references: [id])
+  amount         Decimal     @db.Decimal(12, 2)
+  method         String      // Cash | UPI | Card | NetBanking | Cheque
+  status         String      @default("completed")
+  recordedBy     String
+  paidAt         DateTime    @default(now())
+}
+
+model FinancialLedgerEntry {
+  id          String   @id @default(uuid())
+  entryType   String   // credit | debit | refund | concession
+  referenceId String
+  description String
+  amount      Decimal  @db.Decimal(12, 2)
+  createdBy   String
+  createdAt   DateTime @default(now())
+}
+
+// --- Notices & Homework ---
+model Notice {
+  id          String   @id @default(uuid())
+  title       String
+  body        String
+  audience    String   @default("All")
+  priority    String   @default("normal")
+  channel     String   @default("In-App")
+  publishedAt DateTime @default(now())
+}
+
+model Homework {
+  id          String   @id @default(uuid())
+  title       String
+  subject     String
+  className   String
+  section     String
+  teacherName String
+  dueDate     DateTime
+  description String
+  createdAt   DateTime @default(now())
+}
